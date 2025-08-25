@@ -1,0 +1,47 @@
+x-app: &app
+  volumes:
+    - .:/app
+  env_file:
+    - .env
+  networks:
+    - pusto-test
+
+
+services:
+  app:
+    build:
+      context: .
+      target: test
+    container_name: pusto-test 
+    <<: *app
+    depends_on:
+      - db
+
+  
+  scripts:
+    build:
+      context: .
+      target: script
+    container_name: pusto-test-script
+    <<: *app
+  
+  db:
+    image: postgres
+    container_name: pusto-test-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: pusto-test
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - pusto-test
+
+volumes:
+  pgdata:
+networks:
+  pusto-test:
+    driver: bridge
+    name: pusto-test-network

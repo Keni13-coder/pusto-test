@@ -1,0 +1,22 @@
+[project]
+name = "pusto-test"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "alembic>=1.16.4",
+    "asyncpg>=0.30.0",
+    "loguru>=0.7.3",
+    "pandas>=2.3.2",
+    "psycopg2-binary>=2.9.10",
+    "pydantic-settings>=2.10.1",
+    "pytest>=8.4.1",
+    "pytest-asyncio>=1.1.0",
+    "sqlalchemy>=2.0.43",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["task_2/tests"]
+pythonpath = ["."]
